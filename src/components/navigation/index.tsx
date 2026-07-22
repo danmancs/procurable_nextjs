@@ -10,6 +10,7 @@ type LinkItem = { label: string; href: string };
 const leftLinks: LinkItem[] = [];
 
 const rightLinks: LinkItem[] = [
+  { label: 'Project Experience', href: '/project-experience' },
   { label: 'About', href: '/about-us' },
   { label: 'Contact', href: '/contact' },
 

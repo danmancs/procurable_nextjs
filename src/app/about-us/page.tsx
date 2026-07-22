@@ -1,75 +1,13 @@
-'use client';
-
-import Image from 'next/legacy/image';
-import { cn } from '@/lib/utils';
+import Link from 'next/link';
+import Footer from '@/components/footer';
 import Navigation from '@/components/navigation';
-import Footer from '@/components/footer/index';
+
+const divisions = ['Project Management', 'Marine & Infrastructure', 'Survey', 'Engineering'];
 
 export default function AboutUsPage() {
-  return (
-    <div
-      className={cn(
-        'min-h-screen flex flex-col text-white',
-        'bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))]',
-        'from-gray-800 via-black to-black'
-      )}
-    >
-      <Navigation />
-            <header className={cn('py-16 flex-1')}>
-        <div className={cn('max-w-4xl mx-auto px-6 sm:px-8 text-center')}>
-          {/* Main Title */}
-          <h1 className={cn('font-nunitosans font-bold text-3xl md:text-4xl lg:text-5xl leading-snug')}>
-            About Us
-          </h1>
-
-          {/* About Us Text */}
-          <div className={cn('mt-10 text-left text-base lg:text-lg font-nunitosans leading-relaxed space-y-6')}>
-            <p>
-              Procurable Group was founded in <strong>2022</strong>, built on a broad base of global
-              engineering expertise across <strong>marine</strong>, <strong>AtoN</strong>, <strong>aviation</strong>,
-              <strong> industrial</strong>, and <strong>property</strong>. We combine practical project services
-              with engineered product supply so clients get clear advice, reliable delivery, and traceable outcomes.
-            </p>
-
-            <p>
-              The name <strong>Procurable</strong> reflects our original intent — to make procuring equipment and
-              services easier by finding the right suppliers, managing contracts, and keeping delivery on track.
-              Since then, the business has grown organically into a group that provides project management consultancy,
-              the supply of engineered marine and infrastructure products, and specialist services such as cargo
-              surveying and a trusted engineering partner network.
-            </p>
-
-            <p>
-              Our logo represents the <strong>interconnection</strong> of all aspects of a project — planning,
-              design, procurement, delivery, and operations — and our role in bringing them together. It reflects the
-              way we align multiple moving parts into a coherent, deliverable process.
-            </p>
-
-            <p>
-              We work with organisations across <strong>government, education, not-for-profit, ports and marine,
-              aviation, construction, and general infrastructure</strong>. Our supply relationships with reputable
-              global manufacturers, combined with our project services, allow us to provide solutions that are
-              technically sound and reliably delivered in the field.
-            </p>
-
-            <p>
-              At the core of our approach is clarity, discipline, and accountability. We coordinate specialists,
-              manage scope, and hold the delivery chain to account so that projects move forward without noise and
-              outcomes are delivered as promised.
-            </p>
-          </div>
-
-          {/* Logo and meaning */}
-          <div className={cn('flex flex-col items-center gap-4 mt-16')}>
-            <Image src="/images/logo.png" alt="Procurable Group logo" width={200} height={200} className="rounded-lg" />
-            <p className="text-sm text-gray-400 max-w-xl">
-              Our logo symbolises integrated delivery — the connection of scope, time, cost, risk, quality, and
-              supply — joined into a single, coherent plan.
-            </p>
-          </div>
-        </div>
-      </header>
-      <Footer />
-    </div>
-  );
+  return <div className="min-h-screen overflow-x-hidden bg-[#070504] bg-[radial-gradient(ellipse_130%_38%_at_5%_0%,#9b410d_0%,#4d2512_40%,#16100c_68%,#070504_100%)] text-white"><Navigation /><main>
+    <section className="mx-auto max-w-[1440px] px-6 pb-20 pt-20 sm:px-10 lg:pb-24 lg:pt-28"><p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-amber-300"><span className="h-px w-10 bg-amber-300/80" /> Procurable Group</p><h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] md:text-6xl lg:text-7xl">A group of focused, independent divisions.</h1><p className="mt-8 max-w-3xl text-lg leading-8 text-stone-200 sm:text-xl">Procurable Group brings together project management and specialist infrastructure capability under one clear identity, while keeping each division accountable for its own work.</p></section>
+    <section className="mx-auto max-w-[1440px] px-6 pb-24 sm:px-10"><div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">How we are structured</p><h2 className="mt-5 border-0 pt-0 text-4xl font-semibold leading-tight tracking-[-0.035em] text-white">The right capability, without blurred responsibilities.</h2></div><div className="max-w-2xl space-y-5 text-lg leading-8 text-stone-200"><p>Founded in 2022 on a base of global engineering and delivery experience, Procurable Group supports government, infrastructure owners and private-sector clients across complex projects and specialist environments.</p><p>Our Project Management division is deliberately independent from the supply and inspection activities carried out by other Group divisions. That separation protects the clarity of our advice, governance and project assurance.</p><p>Each division has a defined role, with the Group providing a consistent standard of practical, accountable delivery.</p></div></div><div className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{divisions.map((division) => <div key={division} className="rounded-2xl bg-white/[0.045] p-7"><p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">Division</p><h3 className="mt-5 text-xl font-semibold text-white">{division}</h3></div>)}</div></section>
+    <section className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10"><div className="rounded-[2rem] bg-[radial-gradient(circle_at_8%_0%,rgba(186,77,13,0.78),transparent_39%),linear-gradient(110deg,rgba(99,40,10,0.72),rgba(9,8,7,0.92)_66%)] px-8 py-14 shadow-2xl shadow-black/30 sm:px-14"><div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end"><div><p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">Project Management</p><h2 className="mt-5 border-0 pt-0 text-4xl font-semibold leading-tight tracking-[-0.035em] text-white">Clear leadership for complex delivery.</h2></div><div><p className="text-lg leading-8 text-stone-200">See how Procurable approaches public infrastructure, capital works and specialist project environments.</p><Link href="/project-experience" className="mt-7 inline-block rounded-full bg-amber-400 px-6 py-3.5 text-sm font-bold text-black transition hover:bg-amber-300">Explore project experience</Link></div></div></div></section>
+  </main><Footer /></div>;
 }

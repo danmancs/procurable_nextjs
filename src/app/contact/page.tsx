@@ -2,8 +2,6 @@
 
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
-import Image from 'next/legacy/image';
-import Link from 'next/link';
 import Navigation from '@/components/navigation';
 import Footer from '@/components/footer';
 import { cn } from '@/lib/utils';
@@ -19,160 +17,26 @@ const Contact = () => {
     setState((prev) => ({ ...prev, [name]: value }));
   };
 
-  const clearState = () => setState({ ...initialState });
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setNotice(null);
     setSending(true);
     try {
       await emailjs.sendForm('service_edwqne9', 'template_tjvg6gr', e.target as HTMLFormElement, 'Wi2gdRLfbTvFBbCDx');
-      clearState();
+      setState(initialState);
       setNotice({ type: 'ok', text: 'Thanks — your message has been sent.' });
-    } catch (err) {
+    } catch {
       setNotice({ type: 'err', text: 'Sorry, something went wrong. Please try again.' });
     } finally {
       setSending(false);
     }
   };
 
-  return (
-    <div
-      className={cn(
-        'min-h-screen flex flex-col text-white',
-        'bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))]',
-        'from-gray-800 via-black to-black'
-      )}
-    >
-      <Navigation />
-
-      <main className="flex-1">
-        <div className="mx-auto max-w-6xl px-6 sm:px-8 py-16">
-          <header className="text-center mb-10">
-            <h1 className="text-4xl md:text-5xl font-bold">Contact Us</h1>
-            <p className="mt-3 text-base md:text-lg text-neutral-300">
-              We’ll get back to you promptly with a clear next step.
-            </p>
-          </header>
-
-          <div className="grid gap-10 md:grid-cols-2">
-            {/* Left: Contact details card */}
-            <section className="rounded-2xl border border-white/10 bg-black/30 p-6 md:p-8">
-              <h2 className="text-xl font-semibold mb-4">Contact details</h2>
-              <ul className="space-y-3 text-neutral-300">
-                <li>
-                  <span className="block text-sm uppercase tracking-wide text-neutral-400">Email</span>
-                  <a href="mailto:info@procurable.group" className="underline decoration-white/30 hover:decoration-white">
-                    info@procurable.group
-                  </a>
-                </li>
-                <li>
-                  <span className="block text-sm uppercase tracking-wide text-neutral-400">Phone</span>
-                  <a href="tel:+61405209719" className="underline decoration-white/30 hover:decoration-white">
-                    0405 209 719
-                  </a>
-                </li>
-                <li>
-                  <span className="block text-sm uppercase tracking-wide text-neutral-400">Address</span>
-                  40 Howard Street, Grange, QLD 4051, Australia
-                </li>
-              </ul>
-
-              <div className="mt-10 flex justify-center">
-                <Link href="/" passHref>
-                  <Image src="/images/logo.png" alt="Procurable Group logo" width={120} height={120} />
-                </Link>
-              </div>
-            </section>
-
-            {/* Right: Form card */}
-            <section className="rounded-2xl border border-white/10 bg-black/30 p-6 md:p-8">
-              <h2 className="text-xl font-semibold mb-4">Send a message</h2>
-
-              {notice && (
-                <div
-                  className={cn(
-                    'mb-4 rounded-lg px-4 py-3 text-sm',
-                    notice.type === 'ok' ? 'bg-emerald-900/40 border border-emerald-800 text-emerald-200'
-                      : 'bg-red-900/40 border border-red-800 text-red-200'
-                  )}
-                  role="status"
-                >
-                  {notice.text}
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label htmlFor="username" className="block text-sm mb-1 text-neutral-300">
-                    Your name
-                  </label>
-                  <input
-                    type="text"
-                    id="username"
-                    name="username"
-                    value={username}
-                    onChange={handleChange}
-                    className="w-full rounded-lg bg-black/50 border border-white/15 px-3 py-3 outline-none focus:ring-2 focus:ring-white/30"
-                    placeholder="Jane Citizen"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="block text-sm mb-1 text-neutral-300">
-                    Email address
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={email}
-                    onChange={handleChange}
-                    className="w-full rounded-lg bg-black/50 border border-white/15 px-3 py-3 outline-none focus:ring-2 focus:ring-white/30"
-                    placeholder="jane@example.com"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm mb-1 text-neutral-300">
-                    Your message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={message}
-                    onChange={handleChange}
-                    rows={5}
-                    className="w-full rounded-lg bg-black/50 border border-white/15 px-3 py-3 outline-none focus:ring-2 focus:ring-white/30"
-                    placeholder="How can we help?"
-                    required
-                  />
-                </div>
-
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    className={cn(
-                      'inline-flex items-center justify-center rounded-lg px-5 py-3 font-medium',
-                      'bg-white/10 hover:bg-white/15 border border-white/15',
-                      sending && 'opacity-60 cursor-not-allowed'
-                    )}
-                  >
-                    {sending ? 'Sending…' : 'Send message'}
-                  </button>
-                </div>
-              </form>
-            </section>
-          </div>
-        </div>
-      </main>
-
-      <Footer />
-    </div>
-  );
+  return <div className="min-h-screen overflow-x-hidden bg-[#070504] bg-[radial-gradient(ellipse_130%_38%_at_5%_0%,#9b410d_0%,#4d2512_40%,#16100c_68%,#070504_100%)] text-white"><Navigation /><main>
+    <section className="mx-auto max-w-[1440px] px-6 pb-20 pt-20 sm:px-10 lg:pb-24 lg:pt-28"><p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-amber-300"><span className="h-px w-10 bg-amber-300/80" /> Start a conversation</p><h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] md:text-6xl lg:text-7xl">Start with the project.</h1><p className="mt-8 max-w-3xl text-lg leading-8 text-stone-200 sm:text-xl">Tell us what needs to move. We will come back with a clear, practical next step.</p></section>
+    <section className="mx-auto max-w-[1440px] px-6 pb-24 sm:px-10"><div className="grid gap-16 lg:grid-cols-[0.75fr_1.25fr]"><div><p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">What helps</p><h2 className="mt-5 border-0 pt-0 text-4xl font-semibold leading-tight tracking-[-0.035em] text-white">A little context is enough to begin.</h2><div className="mt-8 space-y-5 text-base leading-7 text-stone-300"><p>Tell us the project, the decision or delivery issue, and any timing that matters. We will direct the enquiry to the right person.</p><div className="pt-3"><p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">Direct contact</p><a href="mailto:info@procurable.group" className="mt-3 block text-lg font-medium text-white hover:text-amber-300">info@procurable.group</a><a href="tel:+61405209719" className="mt-1 block text-lg font-medium text-white hover:text-amber-300">0405 209 719</a><p className="mt-3 text-sm text-stone-400">Brisbane, Queensland, Australia</p></div></div></div>
+      <section className="rounded-[2rem] bg-white/[0.045] p-8 sm:p-12"><p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">Enquiry</p><h2 className="mt-5 border-0 pt-0 text-3xl font-semibold text-white">Discuss your project</h2>{notice && <div className={cn('mt-6 rounded-xl px-4 py-3 text-sm', notice.type === 'ok' ? 'bg-emerald-900/40 text-emerald-200' : 'bg-red-900/40 text-red-200')} role="status">{notice.text}</div>}<form onSubmit={handleSubmit} className="mt-8 space-y-5"><div><label htmlFor="username" className="block text-sm font-medium text-stone-200">Your name</label><input type="text" id="username" name="username" value={username} onChange={handleChange} className="mt-2 w-full rounded-xl bg-black/35 px-4 py-3.5 text-white outline-none ring-1 ring-white/10 transition focus:ring-2 focus:ring-amber-400" placeholder="Jane Citizen" required /></div><div><label htmlFor="email" className="block text-sm font-medium text-stone-200">Email address</label><input type="email" id="email" name="email" value={email} onChange={handleChange} className="mt-2 w-full rounded-xl bg-black/35 px-4 py-3.5 text-white outline-none ring-1 ring-white/10 transition focus:ring-2 focus:ring-amber-400" placeholder="jane@example.com" required /></div><div><label htmlFor="message" className="block text-sm font-medium text-stone-200">How can we help?</label><textarea id="message" name="message" value={message} onChange={handleChange} rows={6} className="mt-2 w-full rounded-xl bg-black/35 px-4 py-3.5 text-white outline-none ring-1 ring-white/10 transition focus:ring-2 focus:ring-amber-400" placeholder="A short outline of the project, decision or delivery issue." required /></div><button type="submit" disabled={sending} className={cn('rounded-full bg-amber-400 px-6 py-3.5 text-sm font-bold text-black transition hover:bg-amber-300', sending && 'cursor-not-allowed opacity-60')}>{sending ? 'Sending…' : 'Send enquiry'}</button></form></section></div></section>
+  </main><Footer /></div>;
 };
 
 export default Contact;
