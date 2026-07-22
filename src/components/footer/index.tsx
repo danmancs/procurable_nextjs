@@ -1,56 +1,26 @@
 'use client';
 
-import Image from "next/legacy/image";
+import Image from 'next/legacy/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
-const aboutLinks = [{ label: 'About Us', href: '/about-us' }, { label: 'Project Experience', href: '/project-experience' }, { label: 'Contact', href: '/contact' }];
-const resourceLinks = [{ label: 'Project Management', href: '/' }, { label: 'Marine & Infrastructure', href: '/marine' }, { label: 'Survey', href: '/survey' }, { label: 'Engineering', href: '/engineering' }];
+const businesses = [
+  { label: 'Project Management', href: '/' },
+  { label: 'Marine & Infrastructure', href: '/marine' },
+  { label: 'Survey', href: '/survey' },
+  { label: 'Engineering', href: '/engineering' },
+];
 
-const Footer = () => (
-  <footer className={cn(`border-t border-gray-400 pt-2 pb-2`)}>
-    <div className={cn(`max-w-7xl mx-auto px-8 lg:px-5 flex flex-col lg:flex-row justify-between items-start`)}>
+const companyLinks = [
+  { label: 'About Us', href: '/about-us' },
+  { label: 'Project Experience', href: '/project-experience' },
+  { label: 'Contact', href: '/contact' },
+];
 
-      {/* Logo and Company Name */}
-      <div className={cn(`flex items-center w-full lg:w-1/3 mb-4 lg:mb-0`)}>
-        <Image src="/images/logo.png" alt="Logo" width={48} height={48} />
-        <p className={cn(`text-4xl font-bold ml-2 mb-7`)}>Procurable Group</p>
-      </div>
-
-      {/* List Container (Resources and Company) */}
-      <div className={cn(`mt-4 flex flex-col lg:flex-row w-full lg:w-1/3 justify-start space-x-0 lg:space-x-4 space-y-1 lg:space-y-0 pb-10`)}>
-
-        {/* Resources Section */}
-        <div className={cn(`w-full lg:w-1/3`)}>
-          <ul className={cn(`list-none space-y-1`)}>
-            <li className={cn(`text-base font-bold mb-1`)}>Resources</li>
-            {resourceLinks.map((link) => (
-              <li key={link.label} className={cn(`text-sm font-medium leading-4`)}>
-                <Link href={link.href}>{link.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Company Section */}
-        <div className={cn(`w-full lg:w-1/3`)}>
-          <ul className={cn(`list-none space-y-1`)}>
-            <li className={cn(`text-base font-bold mb-1`)}>Company</li>
-            {aboutLinks.map((link) => (
-              <li key={link.label} className={cn(`text-sm font-medium leading-4`)}>
-                {link.href.startsWith('http') ? (
-                  <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
-                ) : (
-                  <Link href={link.href}>{link.label}</Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-      </div>
-    </div>
-  </footer>
-);
-
-export default Footer;
+export default function Footer() {
+  return <footer className={cn('border-t border-white/10 bg-black/30')}><div className={cn('mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:px-8 md:grid-cols-[1.35fr_0.8fr_0.7fr]')}>
+    <div><Link href="/" className="flex items-center gap-3"><Image src="/images/logo.png" alt="Procurable Group" width={52} height={52} /><span className="text-2xl font-bold">Procurable Group</span></Link><p className="mt-5 max-w-sm text-sm leading-6 text-neutral-400">Independent businesses delivering project management and specialist capability across infrastructure.</p></div>
+    <div><h2 className="border-0 pt-0 text-base font-semibold uppercase tracking-[0.16em] text-neutral-300">Businesses</h2><ul className="ml-0 mt-4 list-none space-y-3">{businesses.map((link) => <li key={link.label}><Link href={link.href} className="text-sm text-neutral-300 transition hover:text-amber-400">{link.label}</Link></li>)}</ul></div>
+    <div><h2 className="border-0 pt-0 text-base font-semibold uppercase tracking-[0.16em] text-neutral-300">Company</h2><ul className="ml-0 mt-4 list-none space-y-3">{companyLinks.map((link) => <li key={link.label}><Link href={link.href} className="text-sm text-neutral-300 transition hover:text-amber-400">{link.label}</Link></li>)}</ul></div>
+  </div></footer>;
+}
