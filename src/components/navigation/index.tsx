@@ -8,14 +8,14 @@ import { cn } from '@/lib/utils';
 type LinkItem = { label: string; href: string };
 
 const leftLinks: LinkItem[] = [
-  { label: 'Projects', href: '/projects' },
-  { label: 'Marine & Infrastructure', href: '/marine' },
-  { label: 'Survey', href: '/survey' },
-  { label: 'Engineering', href: '/engineering' },
+  { label: 'Project Management', href: '/projects' },
+  { label: 'Capabilities', href: '/projects#capabilities' },
+  { label: 'Sectors', href: '/project-experience#sectors' },
+  { label: 'Marine Supply', href: '/marine' },
 ];
 
 const rightLinks: LinkItem[] = [
-  { label: 'About', href: '/about-us' },
+  { label: 'Project Experience', href: '/project-experience' },
   { label: 'Contact', href: '/contact' },
 
 ];

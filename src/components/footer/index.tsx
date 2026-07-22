@@ -4,8 +4,8 @@ import Image from "next/legacy/image";
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
-const aboutLinks = [{ label: 'About Us', href: '/about-us' }, { label: 'Careers', href: 'https://www.linkedin.com/company/procurable-projects/jobs' }, { label: 'Contact', href: '/contact' }];
-const resourceLinks = [{ label: 'Guides', href: '/guides' }, { label: 'Privacy', href: '/privacy' }, { label: 'QMS', href: '/qms' }, { label: 'WHSMS', href: '/whsms' }, { label: 'ESMS', href: '/esms'}];
+const aboutLinks = [{ label: 'About Us', href: '/about-us' }, { label: 'Project Experience', href: '/project-experience' }, { label: 'Contact', href: '/contact' }];
+const resourceLinks = [{ label: 'Project Management', href: '/projects' }, { label: 'Marine & Infrastructure', href: '/marine' }, { label: 'Survey', href: '/survey' }, { label: 'Engineering', href: '/engineering' }];
 
 const Footer = () => (
   <footer className={cn(`border-t border-gray-400 pt-2 pb-2`)}>

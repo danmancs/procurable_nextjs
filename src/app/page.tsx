@@ -1,64 +1,23 @@
 'use client';
 
-import Navigation from '@/components/navigation';
 import Footer from '@/components/footer';
-import { cn } from '@/lib/utils';
+import Navigation from '@/components/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
+
+const capabilities = [
+  ['Project & contract management', 'Clear governance, disciplined administration and practical leadership from scope through to close-out.'],
+  ['Procurement & tender support', 'Structured procurement, supplier coordination and contract pathways that keep decisions moving.'],
+  ['Engineering coordination', 'Technical input that stays connected to programme, risk, constructability and delivery.'],
+  ['Project assurance', 'Independent oversight of scope, risk, quality and interfaces before they become delivery problems.'],
+];
 
 export default function HomePage() {
-  return (
-    <div className="flex flex-col min-h-screen text-white bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-gray-800 via-black to-black">
-      <Navigation />
-      <main className={cn("flex-1 py-16")}>
-        <div className={cn("mx-auto max-w-4xl px-6 sm:px-8")}>
-          <h1 className="text-4xl md:text-5xl font-bold mb-8 flex justify-center">
-            Welcome to Procurable Group
-          </h1>
-
-          {/* Image placeholder */}
-          <div className="mb-8 flex justify-center">
-            <Image
-              src="/images/logo.png" // replace with real image later
-              alt="Procurable Group"
-              width={300}
-              height={300}
-              className="rounded-lg object-cover"
-            />
-          </div>
-
-          <p className="text-lg leading-relaxed mb-6">
-            <strong>Procurable Group</strong> delivers practical outcomes across projects and engineered supply.
-          </p>
-
-          <p className="text-lg mb-3">We specialise in:</p>
-          <ul className="list-disc list-inside text-lg space-y-1 mb-6">
-            <li>
-              <strong>Project management consultancy</strong> across ports and marine, aviation,
-              construction, and infrastructure.
-            </li>
-            <li>
-              <strong>Engineering capability</strong> spanning civil, structural, mechanical, electrical,
-              and marine works — ensuring technical input that supports delivery, not just design.
-            </li>
-            <li>
-              <strong>Engineered supply</strong> of marine and infrastructure equipment, through direct
-              links with trusted global manufacturers.
-            </li>
-            <li>
-              <strong>Specialist inspections and surveys</strong>, including damaged cargo surveys for
-              insurers and logistics operators.
-            </li>
-          </ul>
-
-          <p className="text-lg leading-relaxed">
-            What sets us apart is how we join these capabilities together. We’re engineers as well as
-            project managers, so we understand scope, risk, and interfaces from the ground up. That
-            means designs, inspections, and supplies are coordinated within a broader plan, ensuring
-            clarity, accountability, and results.
-          </p>
-        </div>
-      </main>
-      <Footer />
-    </div>
-  );
+  return <div className="flex min-h-screen flex-col bg-projects text-white"><Navigation /><main className="flex-1">
+    <section className="mx-auto max-w-6xl px-6 py-20 sm:px-8 lg:py-28"><div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]"><div><p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-amber-400">Procurable Group</p><h1 className="max-w-4xl text-5xl font-bold leading-tight md:text-6xl">Project and contract management for complex infrastructure.</h1><p className="mt-7 max-w-3xl text-xl leading-relaxed text-neutral-200">We help public and private-sector clients plan, procure and deliver ports, marine, aviation and infrastructure projects with clear governance, technical coordination and accountable delivery.</p><div className="mt-9 flex flex-wrap gap-4"><Link href="/contact" className="rounded-lg bg-amber-500 px-6 py-3 font-semibold text-black transition hover:bg-amber-400">Discuss your project</Link><Link href="/project-experience" className="rounded-lg border border-white/30 px-6 py-3 font-semibold transition hover:border-white hover:bg-white/10">Explore our experience</Link></div></div><div className="flex justify-center lg:justify-end"><div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl"><Image src="/images/logo.png" alt="Procurable Group" width={280} height={280} className="rounded-2xl object-cover" priority /></div></div></div></section>
+    <section className="border-y border-white/10 bg-white/5"><div className="mx-auto grid max-w-6xl gap-6 px-6 py-8 text-sm text-neutral-200 sm:grid-cols-3 sm:px-8"><p><strong className="block text-lg text-white">25+ years</strong>of global project and engineering experience.</p><p><strong className="block text-lg text-white">Complex sectors</strong>including ports, marine, aviation and infrastructure.</p><p><strong className="block text-lg text-white">One delivery view</strong>across scope, risk, procurement and technical interfaces.</p></div></section>
+    <section className="mx-auto max-w-6xl px-6 py-20 sm:px-8"><div className="max-w-3xl"><p className="text-sm font-semibold uppercase tracking-[0.22em] text-amber-400">What we do</p><h2 className="mt-3 border-0 pt-0 text-4xl text-white">Practical leadership across the delivery lifecycle.</h2><p className="mt-5 text-lg text-neutral-300">Procurable brings project leadership and technical understanding together, so decisions remain grounded in what can actually be delivered.</p></div><div className="mt-10 grid gap-5 md:grid-cols-2">{capabilities.map(([title, text]) => <article key={title} className="rounded-2xl border border-white/10 bg-black/20 p-7"><h3 className="text-2xl text-white">{title}</h3><p className="mt-3 text-neutral-300">{text}</p></article>)}</div><Link href="/projects" className="mt-8 inline-block font-semibold text-amber-400 hover:text-amber-300">View project management capabilities →</Link></section>
+    <section className="bg-black/30"><div className="mx-auto max-w-6xl px-6 py-20 sm:px-8"><div className="grid gap-10 lg:grid-cols-2"><div><p className="text-sm font-semibold uppercase tracking-[0.22em] text-amber-400">Where we work</p><h2 className="mt-3 border-0 pt-0 text-4xl text-white">Built for projects where technical and commercial decisions meet.</h2></div><div className="grid gap-4 sm:grid-cols-2">{['Ports & marine', 'Aviation', 'Government & public infrastructure', 'Complex capital works'].map((sector) => <div key={sector} className="rounded-xl border border-white/10 p-5 font-semibold text-white">{sector}</div>)}</div></div></div></section>
+    <section className="mx-auto max-w-6xl px-6 py-20 text-center sm:px-8"><p className="text-sm font-semibold uppercase tracking-[0.22em] text-amber-400">Start a conversation</p><h2 className="mt-3 border-0 pt-0 text-4xl text-white">Bring us in before delivery becomes difficult.</h2><p className="mx-auto mt-5 max-w-2xl text-lg text-neutral-300">Whether you need targeted support or end-to-end project leadership, we will help define a clear next step.</p><Link href="/contact" className="mt-8 inline-block rounded-lg bg-amber-500 px-6 py-3 font-semibold text-black transition hover:bg-amber-400">Discuss your project</Link></section>
+  </main><Footer /></div>;
 }

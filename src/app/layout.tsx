@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     default: 'Procurable Group',
     template: '%s | Procurable Group',
   },
-  description: 'Procurable Group provides expert project management and supplies high-quality engineered products for marine and infrastructure sectors. With two specialized divisions, we deliver tailored solutions, ensuring quality, efficiency, and leveraging over 25 years of industry expertise to meet complex needs effectively.',
+  description: 'Procurable Group provides project and contract management for complex infrastructure, with technical coordination and specialist capability across ports, marine and aviation.',
 
   generator: 'Next.js',
   applicationName: 'Procurable Group',
@@ -88,8 +88,8 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: 'Procurable Group - Project Management and Engineered Products for Marine & Infrastructure',
-    description: 'Expert project management services and high-quality engineered products for the marine and infrastructure industries.',
+    title: 'Procurable Group - Project and Contract Management for Complex Infrastructure',
+    description: 'Project and contract management for ports, marine, aviation and complex infrastructure.',
     url: 'https://www.procurable.group',
     siteName: 'Procurable Group',
     images: [
