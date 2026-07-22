@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 const aboutLinks = [{ label: 'About Us', href: '/about-us' }, { label: 'Project Experience', href: '/project-experience' }, { label: 'Contact', href: '/contact' }];
-const resourceLinks = [{ label: 'Project Management', href: '/projects' }, { label: 'Marine & Infrastructure', href: '/marine' }, { label: 'Survey', href: '/survey' }, { label: 'Engineering', href: '/engineering' }];
+const resourceLinks = [{ label: 'Project Management', href: '/' }, { label: 'Marine & Infrastructure', href: '/marine' }, { label: 'Survey', href: '/survey' }, { label: 'Engineering', href: '/engineering' }];
 
 const Footer = () => (
   <footer className={cn(`border-t border-gray-400 pt-2 pb-2`)}>

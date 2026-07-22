@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
       },
       {
-        url: 'https://procurable.group/projects',
+        url: 'https://procurable.group/project-experience',
         lastModified: new Date(),
         changeFrequency: 'monthly',
         priority: 0.8,

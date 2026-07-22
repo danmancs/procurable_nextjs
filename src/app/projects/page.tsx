@@ -1,20 +1,5 @@
-import Footer from '@/components/footer';
-import Navigation from '@/components/navigation';
-import Image from 'next/legacy/image';
-import Link from 'next/link';
-
-const services = [
-  ['Project & contract management', 'Lead scope, programme, risk, commercial administration and stakeholder coordination through delivery.'],
-  ['Procurement & tender management', 'Set up procurement pathways, manage tender processes and keep supplier decisions aligned with project outcomes.'],
-  ['Engineering coordination', 'Bring technical, commercial and delivery teams together around a practical, buildable plan.'],
-  ['Project assurance & recovery', 'Test the health of a project, clarify the critical issues and create a disciplined path forward.'],
-];
+import { redirect } from 'next/navigation';
 
 export default function ProjectsPage() {
-  return <div className="min-h-screen bg-projects text-white"><Navigation /><main>
-    <section className="mx-auto max-w-6xl px-6 py-20 sm:px-8 lg:py-24"><div className="grid items-start gap-12 lg:grid-cols-2"><div><p className="text-sm font-semibold uppercase tracking-[0.22em] text-amber-400">Project management</p><h1 className="mt-4 text-5xl leading-tight md:text-6xl">Clarity and control for complex projects.</h1><p className="mt-5 text-xl text-neutral-200">Project and contract management that keeps scope, risk, procurement and delivery moving in the same direction.</p><div className="mt-8 flex flex-wrap gap-4"><Link href="/contact" className="rounded-lg bg-amber-500 px-6 py-3 font-semibold text-black transition hover:bg-amber-400">Discuss your project</Link><Link href="/project-experience" className="rounded-lg border border-white/30 px-6 py-3 font-semibold transition hover:bg-white/10">Our experience</Link></div></div><div className="overflow-hidden rounded-2xl border border-white/10"><Image src="/images/structural.jpg" alt="Infrastructure project" width={900} height={650} className="h-full w-full object-cover" /></div></div></section>
-    <section className="border-y border-white/10 bg-black/20"><div className="mx-auto max-w-6xl px-6 py-14 sm:px-8"><div className="max-w-3xl"><p className="text-sm font-semibold uppercase tracking-[0.22em] text-amber-400">How we help</p><h2 id="capabilities" className="mt-3 border-0 pt-0 text-4xl text-white">The project leadership clients need when the stakes are high.</h2></div><div className="mt-10 grid gap-5 md:grid-cols-2">{services.map(([title, description]) => <article key={title} className="rounded-2xl border border-white/10 bg-white/5 p-7"><h3 className="text-2xl text-white">{title}</h3><p className="mt-3 text-neutral-300">{description}</p></article>)}</div></div></section>
-    <section className="mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:px-8 lg:grid-cols-2"><div><p className="text-sm font-semibold uppercase tracking-[0.22em] text-amber-400">Why Procurable</p><h2 className="mt-3 border-0 pt-0 text-4xl text-white">We connect delivery decisions to the technical reality.</h2></div><div className="space-y-5 text-lg text-neutral-200"><p>Procurable Projects delivers project and contract management with a clear focus on outcomes. We manage complexity without losing sight of time, cost and quality.</p><p>Our experience includes Queensland Government, large multinationals, aviation and airport operators, and major capital works programs. That breadth helps us coordinate diverse stakeholders and keep delivery moving.</p><p>Our engineering, supply and specialist-inspection capabilities remain available where they strengthen the project—not as separate hand-offs, but as part of one accountable delivery view.</p></div></section>
-    <section className="bg-black/30"><div className="mx-auto max-w-6xl px-6 py-20 sm:px-8"><p className="text-sm font-semibold uppercase tracking-[0.22em] text-amber-400">Project experience</p><h2 className="mt-3 max-w-3xl border-0 pt-0 text-4xl text-white">Experienced across infrastructure where coordination matters.</h2><p className="mt-5 max-w-3xl text-lg text-neutral-300">Explore the sectors and delivery environments in which Procurable adds value.</p><Link href="/project-experience" className="mt-7 inline-block font-semibold text-amber-400 hover:text-amber-300">Explore project experience →</Link></div></section>
-  </main><Footer /></div>;
+  redirect('/');
 }

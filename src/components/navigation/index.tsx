@@ -8,14 +8,14 @@ import { cn } from '@/lib/utils';
 type LinkItem = { label: string; href: string };
 
 const leftLinks: LinkItem[] = [
-  { label: 'Project Management', href: '/projects' },
-  { label: 'Capabilities', href: '/projects#capabilities' },
-  { label: 'Sectors', href: '/project-experience#sectors' },
-  { label: 'Marine Supply', href: '/marine' },
+  { label: 'Project Management', href: '/' },
+  { label: 'Marine & Infrastructure', href: '/marine' },
+  { label: 'Survey', href: '/survey' },
+  { label: 'Engineering', href: '/engineering' },
 ];
 
 const rightLinks: LinkItem[] = [
-  { label: 'Project Experience', href: '/project-experience' },
+  { label: 'About', href: '/about-us' },
   { label: 'Contact', href: '/contact' },
 
 ];
@@ -103,7 +103,7 @@ export default function Navigation() {
 
             {/* Desktop left nav (divisions) */}
             <div className={cn('hidden md:block')}>
-              <div className={cn('flex items-baseline space-x-4 ml-24')}>
+              <div className={cn('flex items-baseline space-x-3 ml-10')}>
                 {leftLinks.map((link) => (
                   <Link href={link.href} key={link.label}>
                     <span className={cn('hover:text-gray-400 px-3 py-2 rounded-md font-medium')}>
