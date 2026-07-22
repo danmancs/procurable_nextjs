@@ -1,143 +1,120 @@
-// app/layout.tsx
 import { ReactNode } from 'react';
-import { Metadata } from 'next'
-import "@/styles/aggregated.css";
+import { Metadata } from 'next';
+import '@/styles/aggregated.css';
 
 import ThemeProvider from '@/components/providers/themeprovider';
 import { fonts } from '@/styles/fonts';
 import { cn } from '@/lib/utils';
 
-//const vortice = Vortice({
-//  subsets: ['latin'], // Adjust based on availability
-//  weight: ['700'], // Bold for titles
-//  variable: '--font-vortice',
-//});
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.procurable.group'),
+  metadataBase: new URL('https://procurable.group'),
   title: {
-    default: 'Procurable Group',
+    default: 'Infrastructure Project Management Queensland | Procurable Group',
     template: '%s | Procurable Group',
   },
-  description: 'Procurable Group provides project and contract management for complex infrastructure, with technical coordination and specialist capability across ports, marine and aviation.',
-
+  description:
+    'Project and contract management for Queensland Government, public infrastructure, and complex capital works. Practical leadership from planning and procurement through delivery and close-out.',
   generator: 'Next.js',
   applicationName: 'Procurable Group',
   referrer: 'origin-when-cross-origin',
-
-  keywords: [
-    'project management',
-    'engineered products',
-    'marine industry',
-    'infrastructure industry',
-    'marine solutions',
-    'contract management',
-    'supplier quality management',
-    'strategic sourcing',
-    'expediting',
-    'asset management',
-    'buoys',
-    'AtoN',
-    'fenders',
-    'FADs',
-    'Aids to Navigation',
-    'chains',
-    'moorings',
-    'marine equipment',
-    'navigation buoys',
-    'maritime infrastructure',
-    'AIS systems',
-    'offshore equipment',
-    'port solutions',
-    'marine safety',
-    'navigational aids',
-    'supply chain solutions',
-    'mooring systems',
-    'quality assurance',
-    'tendering process',
-    'marina infrastructure',
-    'marine supply chain',
-    'anchor chains',
-    'offshore wind',
-    'navigational systems',
-    'procurement services',
-    'marine product supply',
-    'marine logistics',
-    'offshore maintenance',
-    'navigational markers'
-
-  ],
-
-  authors: [
-    { name: 'Dan Manchester', url: 'https://www.procurable.group' },
-  ],
-
+  authors: [{ name: 'Procurable Group', url: 'https://procurable.group' }],
   creator: 'Procurable Group',
   publisher: 'Procurable Group',
-
   alternates: {
-    canonical: 'https://www.procurable.group',
-    languages: {
-      'en-US': '/',
-    },
+    canonical: '/',
+    languages: { 'en-AU': '/' },
   },
-
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
-
   openGraph: {
-    title: 'Procurable Group - Project and Contract Management for Complex Infrastructure',
-    description: 'Project and contract management for ports, marine, aviation and complex infrastructure.',
-    url: 'https://www.procurable.group',
+    title: 'Infrastructure Project Management Queensland | Procurable Group',
+    description:
+      'Project and contract management for Queensland Government, public infrastructure, and complex capital works.',
+    url: 'https://procurable.group',
     siteName: 'Procurable Group',
     images: [
-      { url: '/images/logo.png', width: 512, height: 512, alt: 'Procurable Group Logo' },
+      { url: '/images/logo.png', width: 512, height: 512, alt: 'Procurable Group logo' },
     ],
-    locale: 'en_US',
+    locale: 'en_AU',
     type: 'website',
-    },
-
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Infrastructure Project Management Queensland | Procurable Group',
+    description:
+      'Project and contract management for Queensland Government, public infrastructure, and complex capital works.',
+    images: ['/images/logo.png'],
+  },
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon.ico',
     apple: '/favicon.ico',
-    other: {
-      rel: 'apple-touch-icon-precomposed',
-      url: '/favicon.ico',
-    },
+    other: { rel: 'apple-touch-icon-precomposed', url: '/favicon.ico' },
   },
-
   robots: {
     index: true,
     follow: true,
-    nocache: true,
     googleBot: {
       index: true,
       follow: true,
       noimageindex: false,
-      nocache: true,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
   },
-
-
 };
-
 
 interface LayoutProps {
   children: ReactNode;
 }
 
+const organisationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://procurable.group/#organization',
+  name: 'Procurable Group',
+  legalName: 'Procurable Group Pty Ltd',
+  url: 'https://procurable.group',
+  logo: 'https://procurable.group/images/logo.png',
+  foundingDate: '2022',
+  email: 'info@procurable.group',
+  telephone: '+61 405 209 719',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Brisbane',
+    addressRegion: 'QLD',
+    addressCountry: 'AU',
+  },
+  areaServed: { '@type': 'Country', name: 'Australia' },
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://procurable.group/#website',
+  url: 'https://procurable.group',
+  name: 'Procurable Group',
+  alternateName: 'Procurable',
+  publisher: { '@id': 'https://procurable.group/#organization' },
+  inLanguage: 'en-AU',
+};
+
 export default function RootLayout({ children }: LayoutProps) {
   return (
-    <html lang="en" className={cn(fonts,"dark")} suppressHydrationWarning>
+    <html lang="en-AU" className={cn(fonts, 'dark')} suppressHydrationWarning>
       <body className="font-nunito-sans bg-background-projects text-foreground">
-        <ThemeProvider attribute='class' defaultTheme='system' enableSystem>
-        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([organisationSchema, websiteSchema]).replace(/</g, '\\u003c'),
+          }}
+        />
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
         </ThemeProvider>
       </body>
     </html>
