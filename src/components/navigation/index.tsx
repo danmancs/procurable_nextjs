@@ -82,7 +82,7 @@ export default function Navigation() {
   const toggleMenu = () => setShowMenu((s) => !s);
 
   return (
-    <nav className={cn('bg-black bg-opacity-20')}>
+    <nav className={cn('bg-transparent')}>
       <div className={cn('max-w-7xl mx-auto px-4 sm:px-6 lg:px-8')}>
         <div className={cn('flex items-center justify-between h-16')}>
           {/* Left section: Logo + Company + Left nav */}
